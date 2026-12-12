@@ -26,7 +26,7 @@ jobs:
       - name: Package & SHA-256 Sign Revit Addin
         run: |
           mkdir -p dist
-          cp src/RevitCiBuilder/bin/Release/net8.0/RevitCiBuilder.dll dist/
+          cp src/RevitCiBuilder/bin/Release/net8.0-windows/RevitCiBuilder.dll dist/
           cp src/RevitCiBuilder/RevitCiBuilder.addin dist/
           sha256sum dist/* > dist/RevitCiBuilder.sha256
       - name: Upload Signed Revit Add-in Package
