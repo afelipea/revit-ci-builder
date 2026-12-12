@@ -1,0 +1,36 @@
+name: Revit API CI/CD
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test-addin:
+    name: Build Revit Add-in & SHA256 Signing
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Restore & Build Release DLL
+        run: dotnet build src/RevitCiBuilder/RevitCiBuilder.csproj -c Release
+      - name: Run xUnit Tests
+        run: dotnet test tests/RevitCiBuilder.Tests/RevitCiBuilder.Tests.csproj -c Release
+      - name: Package & SHA-256 Sign Revit Addin
+        run: |
+          mkdir -p dist
+          cp src/RevitCiBuilder/bin/Release/net8.0/RevitCiBuilder.dll dist/
+          cp src/RevitCiBuilder/RevitCiBuilder.addin dist/
+          sha256sum dist/* > dist/RevitCiBuilder.sha256
+      - name: Upload Signed Revit Add-in Package
+        uses: actions/upload-artifact@v4
+        with:
+          name: revit-addin-release
+          path: dist/
