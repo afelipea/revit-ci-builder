@@ -43,7 +43,7 @@ namespace RevitCiBuilder
 
             string json = JsonSerializer.Serialize(report);
             string sha256 = PayloadSigner.ComputeSha256(json);
-            TaskDialog.Show("Revit CISecOps", "$"Verified BIM Payload:\nSHA-256: {sha256}\nElements: {report.element_count}");
+            TaskDialog.Show("Revit CISecOps", "Verified BIm Payload SHA-256: " + sha256);
             return Result.Succeeded;
         }
     }
